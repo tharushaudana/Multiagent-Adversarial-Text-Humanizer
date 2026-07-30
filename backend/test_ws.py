@@ -4,7 +4,13 @@ Then: ./.venv/Scripts/python.exe test_ws.py
 """
 import asyncio
 import json
+import sys
 import websockets
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
 
 SAMPLE = (
     "Moreover, it is important to note that artificial intelligence plays a crucial "
