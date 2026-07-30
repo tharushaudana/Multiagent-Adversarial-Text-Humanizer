@@ -10,7 +10,7 @@ import re
 from dataclasses import dataclass, asdict
 
 # Numbers incl. decimals, percentages, big-O-ish tokens, years.
-_NUMBER = re.compile(r"\b\d[\d,]*\.?\d*\s?(?:%|percent)?\b")
+_NUMBER = re.compile(r"\d[\d,]*\.?\d*")
 _ACRONYM = re.compile(r"\b[A-Z]{2,}(?:s)?\b")
 _URL = re.compile(r"https?://\S+|www\.\S+")
 _CITATION = re.compile(r"\[\d+\]|\(\d{4}\)|et al\.?")
@@ -35,14 +35,30 @@ class FactSet:
         return {k: sorted(v) for k, v in asdict(self).items()}
 
 
+def _norm_number(n: str) -> str:
+    return n.replace(",", "").rstrip(".")
+
+
+def _appears_midsentence(text: str, e: str) -> bool:
+    """True if `e` occurs capitalized right after a lowercase letter or comma —
+    i.e. it's a real proper noun, not just a sentence-initial capital."""
+    return re.search(r"(?<=[a-z,])\s+" + re.escape(e) + r"\b", text) is not None
+
+
 def extract_facts(text: str) -> FactSet:
-    numbers = {n.strip() for n in _NUMBER.findall(text) if any(c.isdigit() for c in n)}
+    numbers = {_norm_number(n) for n in _NUMBER.findall(text) if any(c.isdigit() for c in n)}
+    numbers = {n for n in numbers if n}
     acronyms = set(_ACRONYM.findall(text))
     urls = set(_URL.findall(text))
     citations = set(_CITATION.findall(text))
     entities = {
         e for e in _PROPER.findall(text)
-        if e not in _STOP_CAPS and e not in acronyms and len(e) > 1
+        if e not in _STOP_CAPS
+        and e not in acronyms
+        and len(e) > 1
+        # keep multi-word names, or single words that appear mid-sentence
+        # (drops sentence-initial connectors like "Consequently"/"Ultimately")
+        and (" " in e or _appears_midsentence(text, e))
     }
     return FactSet(numbers=numbers, entities=entities, acronyms=acronyms,
                    urls=urls, citations=citations)
@@ -63,7 +79,7 @@ def compare_facts(original: str, candidate: str) -> FactDiff:
     cand_text_low = candidate.lower()
     missing: dict[str, list] = {}
     weights = {"numbers": 1.0, "acronyms": 0.8, "urls": 1.0,
-               "citations": 1.0, "entities": 0.5}
+               "citations": 1.0, "entities": 0.3}
     lost_weight = 0.0
     total_weight = 0.0
     for cat, wt in weights.items():

@@ -50,6 +50,8 @@ def get_llm(
         base_url=settings.deepseek_base_url,
         max_tokens=max_tokens,
         streaming=streaming,
+        max_retries=3,
+        default_request_timeout=180.0,
     )
     if thinking:
         # Anthropic API requires temperature == 1 when extended thinking is on.
