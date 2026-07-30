@@ -1,0 +1,52 @@
+.tdv { display: flex; flex-direction: column; height: 100%; background: var(--bg); }
+
+.tdv-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap;
+}
+.tdv-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  padding: 5px 12px; font-size: 12px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2);
+}
+.chip.active { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+
+.tdv-basetoggle { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.mini {
+  padding: 3px 9px; font-size: 12px; border-radius: 6px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2);
+}
+.mini.active { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+
+.tdv-body { flex: 1; overflow-y: auto; padding: 24px 28px; }
+.prose {
+  font-size: 17px; line-height: 1.85; margin: 0; max-width: 720px;
+  white-space: pre-wrap; word-break: break-word; color: var(--text);
+}
+.ins { background: rgba(12, 163, 12, 0.22); color: #7ee787; border-radius: 3px; padding: 0 1px; }
+.del { background: rgba(208, 59, 59, 0.18); color: #ff9a9a; text-decoration: line-through; border-radius: 3px; padding: 0 1px; }
+
+.caret {
+  display: inline-block; width: 8px; height: 1.1em; margin-left: 2px;
+  background: var(--blue); vertical-align: text-bottom; animation: blink 1s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.tdv-foot {
+  border-top: 1px solid var(--border); padding: 12px 20px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.verdict { font-size: 13px; }
+.verdict.ok { color: var(--good); }
+.verdict.no { color: var(--serious); }
+
+.reasoning { font-size: 12px; }
+.reasoning-body {
+  margin-top: 8px; max-height: 160px; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 12px; color: var(--muted); font-size: 12px; line-height: 1.6; white-space: pre-wrap;
+}
+.dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--blue); margin-left: 4px; animation: blink 1s infinite;
+}
