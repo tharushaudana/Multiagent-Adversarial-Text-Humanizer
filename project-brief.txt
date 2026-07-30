@@ -1,0 +1,307 @@
+## Your architecture
+
+```
+             Original AI Text
+                    |
+                    v
+          +-------------------+
+          | Humanizer Agent A |
+          +-------------------+
+                    |
+                    v
+          Humanized Version #1
+                    |
+                    v
+         +-----------------------+
+         | Detector Agent B       |
+         | "This is still AI."    |
+         | Give evidence.         |
+         +-----------------------+
+                    |
+        Weaknesses / Evidence
+                    |
+                    v
+         +-----------------------+
+         | Humanizer Agent A      |
+         | Fix only those issues  |
+         +-----------------------+
+                    |
+                    v
+           Humanized Version #2
+                    |
+                 repeat...
+                    |
+                    v
+            Final Humanized Text
+```
+
+This is actually a solid starting point.
+
+---
+
+# I'd make one important improvement
+
+Instead of telling Agent B
+
+> "Is this AI?"
+
+tell it
+
+> "Assume this text IS AI-generated. Find every possible clue."
+
+This changes the mindset completely.
+
+Instead of
+
+> "Maybe AI"
+
+it becomes
+
+> "Prove it's AI."
+
+Now Agent B becomes a prosecutor.
+
+Example:
+
+```
+Evidence 1:
+Sentence lengths are too similar.
+
+Evidence 2:
+Uses "Additionally".
+
+Evidence 3:
+No contractions.
+
+Evidence 4:
+Every paragraph has identical rhythm.
+
+Evidence 5:
+Vocabulary is unnaturally consistent.
+
+Evidence 6:
+No personal uncertainty.
+
+Confidence:
+92%
+```
+
+Now Agent A has concrete issues to repair.
+
+---
+
+# Even better...
+
+Don't let Agent A rewrite everything.
+
+Instead tell it:
+
+```
+Fix ONLY these issues.
+
+Do not rewrite anything else.
+```
+
+Otherwise every iteration drifts farther away from the original meaning.
+
+---
+
+# I'd also add a third agent
+
+Right now you have
+
+```
+Humanizer
+↓
+
+Detector
+↓
+
+Humanizer
+```
+
+I'd insert
+
+```
+Meaning Checker
+```
+
+because one danger is:
+
+Original
+
+```
+The algorithm has O(n log n) complexity.
+```
+
+After five iterations
+
+```
+The algorithm is quite efficient.
+```
+
+Oops.
+
+Meaning changed.
+
+A semantic checker should verify
+
+* facts preserved
+* numbers preserved
+* names preserved
+* citations preserved
+* intent preserved
+
+Only then allow another refinement.
+
+So the loop becomes
+
+```
+Humanizer
+      ↓
+Detector
+      ↓
+Meaning Checker
+      ↓
+Humanizer
+```
+
+---
+
+# Another improvement
+
+Instead of one detector...
+
+Use several specialized detectors.
+
+```
+Detector 1
+Sentence rhythm
+
+Detector 2
+Vocabulary
+
+Detector 3
+Burstiness
+
+Detector 4
+Perplexity
+
+Detector 5
+Transition phrases
+
+Detector 6
+LLM clichés
+
+Detector 7
+Repetition
+
+Detector 8
+Tone consistency
+```
+
+Each returns
+
+```
+score
+evidence
+confidence
+```
+
+Then aggregate them.
+
+This is much more informative than a single "AI detector."
+
+---
+
+# LangGraph is actually a good fit
+
+Something like
+
+```
+START
+
+↓
+
+Humanizer
+
+↓
+
+Parallel
+├── Rhythm Detector
+├── Vocabulary Detector
+├── Cliche Detector
+├── Repetition Detector
+├── Meaning Checker
+└── Style Checker
+
+↓
+
+Aggregator
+
+↓
+
+Decision Node
+
+if score > threshold
+
+      repeat
+
+else
+
+      END
+```
+
+This is a natural graph workflow.
+
+---
+
+# One thing I'd avoid
+
+Many "AI humanizers" simply inject:
+
+* random grammar mistakes
+* unnecessary commas
+* typos
+* weird wording
+
+Those tricks can make the writing look worse rather than genuinely human. Real human writing varies in:
+
+* rhythm
+* sentence length
+* specificity
+* discourse structure
+* information density
+* occasional hedging
+* natural transitions
+* register shifts
+
+A good humanizer should improve these aspects instead of adding noise.
+
+---
+
+# I would make Agent B stronger
+
+Don't ask
+
+> "Is this AI?"
+
+Ask something like:
+
+```
+You are an AI forensic linguist.
+
+Assume this text was written by an LLM.
+
+Your job is to convince a skeptical reviewer that it is AI-generated.
+
+Return:
+
+1. Evidence
+2. Severity (1–10)
+3. Confidence
+4. Exact sentence
+5. Suggested human trait missing
+```
+
+Now your feedback is actionable rather than just a score.
