@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/store.ts","./src/types.ts","./src/vite-env.d.ts","./src/components/agenttimeline.tsx","./src/components/inputpanel.tsx","./src/components/metricspanel.tsx","./src/components/textdiffview.tsx","./src/hooks/usehumanizesocket.ts","./src/lib/diff.ts"],"version":"5.9.3"}
