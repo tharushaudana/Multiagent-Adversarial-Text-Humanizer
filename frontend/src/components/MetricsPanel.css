@@ -1,0 +1,22 @@
+.hero { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.hero-num { font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.hero-delta { font-size: 12px; color: var(--good); }
+.mini-num { font-size: 24px; font-weight: 700; }
+
+.meter { height: 10px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.meter-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease, background 0.5s ease; }
+.meter-legend { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 6px; }
+.meter-legend .target { color: var(--muted); }
+
+.legend { display: flex; gap: 14px; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.legend .sw { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+.legend .sw.best { background: var(--blue); }
+.legend .sw.att { background: var(--muted); }
+
+.bars { display: flex; flex-direction: column; gap: 9px; }
+.sigbar { cursor: default; }
+.sigbar-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
+.sigbar-name { color: var(--text-2); }
+.sigbar-val { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sigbar-track { height: 6px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.sigbar-fill { height: 100%; border-radius: 999px; background: var(--blue); transition: width 0.5s ease; }
